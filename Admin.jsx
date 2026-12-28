@@ -197,7 +197,7 @@ export default function Admin() {
   if (!supabaseConfigured) return <SetupScreen />;
   if (!authChecked) return <div className="admin-loading">RDDS Admin load ho raha hai…</div>;
   if (!user) return <main className="admin-page"><div className="admin-login">
-    <a className="admin-brand" href="/">R <span>RDDS ENTERPRISES</span></a><div className="admin-kicker">SECURE WORKSPACE</div>
+    <a className="admin-brand" href="/">R <span>RDDS DIGITAL SOLUTION</span></a><div className="admin-kicker">SECURE WORKSPACE</div>
     <h1>Welcome back.</h1><p>Sign in to manage your RDDS website content.</p>
     <form onSubmit={login}><label>Email address<input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required placeholder="admin@example.com" /></label>
     <label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required placeholder="Your password" /></label>
@@ -268,5 +268,5 @@ function StatCard({ label, value, icon, note, accent }) {
   return <article className={"admin-stat-card" + (accent ? " accent" : "")}><div className="admin-stat-top"><span>{label}</span><i>{icon}</i></div><strong>{value}</strong><small>{note}</small></article>;
 }
 function SetupScreen() {
-  return <main className="admin-page"><div className="admin-login admin-setup"><a className="admin-brand" href="/">R <span>RDDS ENTERPRISES</span></a><div className="admin-kicker">SUPABASE CONNECTION REQUIRED</div><h1>One quick setup.</h1><p>Supabase project connection is missing. Add the two public Supabase settings from your project to the Vercel environment variables listed in <code>.env.example</code>.</p><ol><li>Open Supabase Dashboard → Authentication → Users and create the administrator with Email/Password.</li><li>Copy that user's UUID from the Users list.</li><li>Run the admin allowlist SQL shown in <code>supabase/ADMIN_SETUP.md</code>.</li><li>Redeploy the website after adding the Vercel environment variables.</li></ol><a className="admin-back" href="/">← Back to public website</a></div></main>;
+  return <main className="admin-page"><div className="admin-login admin-setup"><a className="admin-brand" href="/">R <span>RDDS DIGITAL SOLUTION</span></a><div className="admin-kicker">SUPABASE CONNECTION REQUIRED</div><h1>One quick setup.</h1><p>Supabase project connection is missing. Add the two public Supabase settings from your project to the Vercel environment variables listed in <code>.env.example</code>.</p><ol><li>Open Supabase Dashboard → Authentication → Users and create the administrator with Email/Password.</li><li>Copy that user's UUID from the Users list.</li><li>Run the admin allowlist SQL shown in <code>supabase/ADMIN_SETUP.md</code>.</li><li>Redeploy the website after adding the Vercel environment variables.</li></ol><a className="admin-back" href="/">← Back to public website</a></div></main>;
 }
