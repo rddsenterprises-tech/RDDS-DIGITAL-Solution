@@ -157,7 +157,7 @@ export default function LiveChat() {
         <input value={draft} onChange={event => setDraft(event.target.value)} placeholder="Type your message…" maxLength={2000} aria-label="Your message" />
         <button type="submit" disabled={!draft.trim() || busy || loading} aria-label="Send message">{busy ? <span className="rdds-chat-spin" aria-hidden="true">◌</span> : <span aria-hidden="true">➤</span>}</button>
       </form>
-      <div className="rdds-live-chat-foot">Private conversation · RDDS Enterprises</div>
+      <div className="rdds-live-chat-foot">Private conversation · RDDS Digital Solution</div>
     </section>}
     <button type="button" className={"rdds-live-chat-launch " + (open ? "is-open" : "")} onClick={() => setOpen(value => !value)} aria-label={open ? "Close support chat" : "Chat with us"}>
       {open ? <span aria-hidden="true">×</span> : <><span aria-hidden="true">◉</span><span>Chat with us</span></>}
