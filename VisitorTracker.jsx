@@ -12,7 +12,7 @@ const uuid = () => globalThis.crypto?.randomUUID?.() || "xxxxxxxx-xxxx-4xxx-yxxx
   const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16);
 });
 const deviceType = () => /tablet|ipad/i.test(navigator.userAgent) ? "tablet" : /mobile|android|iphone/i.test(navigator.userAgent) ? "mobile" : "desktop";
-const browserName = () => /Edg\\//.test(navigator.userAgent) ? "Edge" : /Chrome\\//.test(navigator.userAgent) ? "Chrome" : /Firefox\\//.test(navigator.userAgent) ? "Firefox" : /Safari\\//.test(navigator.userAgent) ? "Safari" : "Other";
+const browserName = () => /Edg\//.test(navigator.userAgent) ? "Edge" : /Chrome\//.test(navigator.userAgent) ? "Chrome" : /Firefox\//.test(navigator.userAgent) ? "Firefox" : /Safari\//.test(navigator.userAgent) ? "Safari" : "Other";
 
 // Browser-side detection is heuristic: most server-side AI crawlers do not execute this tracker.
 const classifyVisitor = () => {
