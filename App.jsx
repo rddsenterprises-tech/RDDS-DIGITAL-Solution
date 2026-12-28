@@ -26,44 +26,44 @@ function SeoManager() {
     const path = location.pathname.replace(/\/$/, "") || "/";
     const pages = {
       "/": {
-        title: "RDDS Enterprises | Website Design & Development in Pakistan",
-        description: "RDDS Enterprises builds business websites and e-commerce stores in Pakistan and worldwide. Work directly with founder Danish Khan."
+        title: "RDDS Digital Solution | Website Design & Development in Pakistan",
+        description: "RDDS Digital Solution builds business websites and e-commerce stores in Pakistan and worldwide. Work directly with founder Danish Khan."
       },
       "/recruiter": {
-        title: "Recruiter Portal | RDDS Enterprises",
-        description: "Recruiter sign in and registration portal for RDDS Enterprises."
+        title: "Recruiter Portal | RDDS Digital Solution",
+        description: "Recruiter sign in and registration portal for RDDS Digital Solution."
       },
       "/about": {
-        title: "About RDDS Enterprises | Danish Khan",
-        description: "Meet Danish Khan, founder of RDDS Enterprises. Learn about our personal approach to website design, development and digital experiences."
+        title: "About RDDS Digital Solution | Danish Khan",
+        description: "Meet Danish Khan, founder of RDDS Digital Solution. Learn about our personal approach to website design, development and digital experiences."
       },
       "/services": {
-        title: "Website Development & E-Commerce Services | RDDS Enterprises",
-        description: "Explore website development, e-commerce website development, custom web applications, UI/UX design, SEO and website maintenance from RDDS Enterprises."
+        title: "Website Development & E-Commerce Services | RDDS Digital Solution",
+        description: "Explore website development, e-commerce website development, custom web applications, UI/UX design, SEO and website maintenance from RDDS Digital Solution."
       },
       "/pricing": {
-        title: "Website & E-Commerce Packages | RDDS Enterprises",
+        title: "Website & E-Commerce Packages | RDDS Digital Solution",
         description: "Compare RDDS website development and e-commerce packages in PKR and USD. Choose a plan or request a custom project quote."
       },
       "/projects": {
-        title: "Website Portfolio & Projects | RDDS Enterprises",
+        title: "Website Portfolio & Projects | RDDS Digital Solution",
         description: "Explore RDDS website projects, development capabilities and digital solutions for businesses."
       },
       "/blog": {
-        title: "Web Design & Digital Insights | RDDS Enterprises Blog",
+        title: "Web Design & Digital Insights | RDDS Digital Solution Blog",
         description: "Read practical insights about website development, e-commerce, design and building a stronger online presence."
       },
       "/contact": {
-        title: "Contact RDDS Enterprises | Start Your Website Project",
-        description: "Contact RDDS Enterprises about a business website, online store or design project. Speak directly with founder Danish Khan."
+        title: "Contact RDDS Digital Solution | Start Your Website Project",
+        description: "Contact RDDS Digital Solution about a business website, online store or design project. Speak directly with founder Danish Khan."
       }
     };
     const page = pages[path] || (path.startsWith("/blog/") ? {
-      title: "Article | RDDS Enterprises",
-      description: "Read web development, design and digital business insights from RDDS Enterprises."
+      title: "Article | RDDS Digital Solution",
+      description: "Read web development, design and digital business insights from RDDS Digital Solution."
     } : {
-      title: "Page Not Found | RDDS Enterprises",
-      description: "The page you requested could not be found on RDDS Enterprises."
+      title: "Page Not Found | RDDS Digital Solution",
+      description: "The page you requested could not be found on RDDS Digital Solution."
     });
     const canonical = SITE_URL + (path === "/" ? "/" : path);
     const setMeta = (key, value, property = false) => {
@@ -80,18 +80,18 @@ function SeoManager() {
     setMeta("description", page.description);
     setMeta("robots", path === "/admin" ? "noindex,nofollow" : "index,follow");
     setMeta("og:type", "website", true);
-    setMeta("og:site_name", "RDDS Enterprises", true);
+    setMeta("og:site_name", "RDDS Digital Solution", true);
     setMeta("og:title", page.title, true);
     setMeta("og:description", page.description, true);
     setMeta("og:url", canonical, true);
     const socialImage = new URL(founderPhoto, SITE_URL).href;
     setMeta("og:image", socialImage, true);
-    setMeta("og:image:alt", "Danish Khan, founder of RDDS Enterprises", true);
+    setMeta("og:image:alt", "Danish Khan, founder of RDDS Digital Solution", true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", page.title);
     setMeta("twitter:description", page.description);
     setMeta("twitter:image", socialImage);
-    setMeta("twitter:image:alt", "Danish Khan, founder of RDDS Enterprises");
+    setMeta("twitter:image:alt", "Danish Khan, founder of RDDS Digital Solution");
     let canonicalLink = document.head.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement("link");
@@ -112,7 +112,7 @@ function SeoManager() {
         {
           "@type": "ProfessionalService",
           "@id": SITE_URL + "/#business",
-          name: "RDDS Enterprises",
+          name: "RDDS Digital Solution",
           url: SITE_URL,
           description: "Website development, e-commerce website development, custom web applications, UI/UX design, SEO services and website maintenance.",
           founder: { "@id": SITE_URL + "/#founder" },
@@ -143,7 +143,7 @@ function SeoManager() {
           "@type": "WebSite",
           "@id": SITE_URL + "/#website",
           url: SITE_URL,
-          name: "RDDS Enterprises",
+          name: "RDDS Digital Solution",
           publisher: { "@id": SITE_URL + "/#business" },
           inLanguage: "en-PK"
         }
@@ -190,7 +190,7 @@ function IntroScreen() {
         <span className="welcome-photo-label">Danish Khan · Founder</span>
       </div>
       <div className="welcome-content">
-        <span className="welcome-kicker">A personal introduction · RDDS Enterprises</span>
+        <span className="welcome-kicker">A personal introduction · RDDS Digital Solution</span>
         <h2 id="welcome-title">Hello, I’m Danish.<br /><span>I build for the web.</span></h2>
         <p>I personally design and develop thoughtful websites for businesses. How would you like to explore my work?</p>
         <div className="welcome-actions">
@@ -265,7 +265,7 @@ function Header() {
 function Footer() {
   return <footer>
     <Link className="brand" to="/"><span className="brand-mark">R</span><span>RDDS <b>ENTERPRISES</b></span></Link>
-    <small>© {new Date().getFullYear()} RDDS Enterprises. All rights reserved.</small>
+    <small>© {new Date().getFullYear()} RDDS Digital Solution. All rights reserved.</small>
     <div><a href="https://www.facebook.com/RDds1995/" target="_blank" rel="noreferrer">Facebook</a><a href="https://www.instagram.com/rdds.enterprises" target="_blank" rel="noreferrer">Instagram</a><a href="https://wa.me/923042178799" target="_blank" rel="noreferrer">WhatsApp</a></div>
   </footer>;
 }
@@ -335,10 +335,10 @@ function Home() {
 
 function About() {
   return <main className="inner-page">
-    <PageIntro eyebrow="ABOUT RDDS ENTERPRISES" title={<>People, purpose<br /><em>and a personal commitment.</em></>}>A closer look at the person behind RDDS Enterprises and the beliefs that guide the company.</PageIntro>
-    <section className="founder about-founder"><div className="founder-inner"><div className="portrait"><img src={founderPhoto} alt="Danish Khan, founder of RDDS Enterprises" /></div><div><label>FOUNDER & WEB DEVELOPER</label><h2>Meet Danish Khan.</h2><p>I'm Danish Khan, the founder of RDDS Enterprises. I started RDDS with a simple belief: businesses deserve digital work that is thoughtfully planned, carefully made and connected to a real purpose.</p><p>My role is hands-on. I stay close to the ideas, decisions and details that shape each engagement, bringing a personal sense of ownership from the first discussion through delivery.</p><div className="signature"><strong>Danish Khan</strong><span>Founder · RDDS Enterprises</span></div></div></div></section>
+    <PageIntro eyebrow="ABOUT RDDS DIGITAL SOLUTION" title={<>People, purpose<br /><em>and a personal commitment.</em></>}>A closer look at the person behind RDDS Digital Solution and the beliefs that guide the company.</PageIntro>
+    <section className="founder about-founder"><div className="founder-inner"><div className="portrait"><img src={founderPhoto} alt="Danish Khan, founder of RDDS Digital Solution" /></div><div><label>FOUNDER & WEB DEVELOPER</label><h2>Meet Danish Khan.</h2><p>I'm Danish Khan, the founder of RDDS Digital Solution. I started RDDS with a simple belief: businesses deserve digital work that is thoughtfully planned, carefully made and connected to a real purpose.</p><p>My role is hands-on. I stay close to the ideas, decisions and details that shape each engagement, bringing a personal sense of ownership from the first discussion through delivery.</p><div className="signature"><strong>Danish Khan</strong><span>Founder · RDDS Digital Solution</span></div></div></div></section>
     <section className="section">
-      <div className="section-head"><label>OUR STORY</label><h2>Built on ownership. <em>Guided by purpose.</em></h2><p>RDDS Enterprises is an independent digital company based in Pakistan. Our focus is to help businesses make confident decisions about their digital presence through direct communication, considered execution and a commitment to doing the work properly.</p></div>
+      <div className="section-head"><label>OUR STORY</label><h2>Built on ownership. <em>Guided by purpose.</em></h2><p>RDDS Digital Solution is an independent digital company based in Pakistan. Our focus is to help businesses make confident decisions about their digital presence through direct communication, considered execution and a commitment to doing the work properly.</p></div>
       <div className="principle-grid">
         <article><b>OUR MISSION</b><h3>Make technology meaningful</h3><p>To turn business ideas and needs into useful digital outcomes through thoughtful planning, responsible execution and lasting value.</p></article>
         <article><b>OUR VISION</b><h3>Earn trust through our work</h3><p>To build a respected digital company known for integrity, personal accountability and work that makes a genuine difference to the people using it.</p></article>
@@ -366,7 +366,7 @@ function Services() {
     { n: "06", title: "Website Maintenance", heading: "Ongoing care after launch", intro: "Keep your website current and dependable with agreed updates, routine checks and practical support.", includes: ["Content and image updates", "Routine functionality and issue checks", "Performance and compatibility review", "Backup coordination where hosting supports it"], outcome: "A website that receives ongoing attention instead of being left untouched after launch." }
   ];
   return <main className="inner-page">
-    <PageIntro eyebrow="RDDS SERVICES" title={<>Focused expertise.<br /><em>Practical digital outcomes.</em></>}>Explore the six services offered by RDDS Enterprises. Each engagement is scoped around your requirements, priorities and intended outcome.</PageIntro>
+    <PageIntro eyebrow="RDDS SERVICES" title={<>Focused expertise.<br /><em>Practical digital outcomes.</em></>}>Explore the six services offered by RDDS Digital Solution. Each engagement is scoped around your requirements, priorities and intended outcome.</PageIntro>
     <section className="section services-page">
       <div className="section-head"><label>OUR SERVICE CAPABILITIES</label><h2>What we can <em>help you build.</em></h2><p>Choose a service to match your current need. Related services can be combined when a project calls for a broader solution.</p></div>
       <div className="principle-grid">
@@ -469,7 +469,7 @@ function Blog() {
       .then(({ data }) => { if (!cancelled) setPosts(data || []); });
     return () => { cancelled = true; };
   }, []);
-  return <main className="inner-page"><PageIntro eyebrow="RDDS JOURNAL" title={<>Ideas worth <em>sharing.</em></>}>Articles, tips and updates about web development, design, e-commerce and building a stronger online presence.</PageIntro><section className="section blog-page">{posts.length ? <div className="blog-grid">{posts.map(post => <article className="blog-card" key={post.slug}><div className="blog-card-art">RDDS JOURNAL</div><div className="blog-card-body"><small>{post.category}</small><h2>{post.title}</h2><p>{post.description}</p><Link className="text-link" to={"/blog/" + post.slug}>Read article ↗</Link></div></article>)}</div> : <div className="blog-empty"><span className="blog-icon">✦</span><label>THE FIRST CHAPTER STARTS HERE</label><h2>Our blog is getting ready.</h2><p>There are no published articles yet. Soon, you'll find practical guides, website tips, design insights and updates from RDDS Enterprises here.</p><span className="blog-coming">NEW ARTICLES COMING SOON</span></div>}</section></main>;
+  return <main className="inner-page"><PageIntro eyebrow="RDDS JOURNAL" title={<>Ideas worth <em>sharing.</em></>}>Articles, tips and updates about web development, design, e-commerce and building a stronger online presence.</PageIntro><section className="section blog-page">{posts.length ? <div className="blog-grid">{posts.map(post => <article className="blog-card" key={post.slug}><div className="blog-card-art">RDDS JOURNAL</div><div className="blog-card-body"><small>{post.category}</small><h2>{post.title}</h2><p>{post.description}</p><Link className="text-link" to={"/blog/" + post.slug}>Read article ↗</Link></div></article>)}</div> : <div className="blog-empty"><span className="blog-icon">✦</span><label>THE FIRST CHAPTER STARTS HERE</label><h2>Our blog is getting ready.</h2><p>There are no published articles yet. Soon, you'll find practical guides, website tips, design insights and updates from RDDS Digital Solution here.</p><span className="blog-coming">NEW ARTICLES COMING SOON</span></div>}</section></main>;
 }
 
 function BlogPost() {
@@ -495,7 +495,7 @@ function BlogPost() {
   useEffect(() => {
     if (!post) return;
     const canonical = SITE_URL + "/blog/" + post.slug;
-    document.title = post.title + " | RDDS Enterprises";
+    document.title = post.title + " | RDDS Digital Solution";
     let description = document.head.querySelector('meta[name="description"]');
     if (!description) {
       description = document.createElement("meta");
@@ -530,7 +530,7 @@ function BlogPost() {
           },
           publisher: {
             "@type": "Organization",
-            name: "RDDS Enterprises",
+            name: "RDDS Digital Solution",
             url: SITE_URL
           },
           ...(post.created_at ? { datePublished: post.created_at } : {}),
