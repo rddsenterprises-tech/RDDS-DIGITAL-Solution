@@ -12,7 +12,19 @@ const uuid = () => globalThis.crypto?.randomUUID?.() || "xxxxxxxx-xxxx-4xxx-yxxx
   const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16);
 });
 const deviceType = () => /tablet|ipad/i.test(navigator.userAgent) ? "tablet" : /mobile|android|iphone/i.test(navigator.userAgent) ? "mobile" : "desktop";
-const browserName = () => /Edg\//.test(navigator.userAgent) ? "Edge" : /Chrome\//.test(navigator.userAgent) ? "Chrome" : /Firefox\//.test(navigator.userAgent) ? "Firefox" : /Safari\//.test(navigator.userAgent) ? "Safari" : "Other";
+const browserName = () => /Edg\\//.test(navigator.userAgent) ? "Edge" : /Chrome\\//.test(navigator.userAgent) ? "Chrome" : /Firefox\\//.test(navigator.userAgent) ? "Firefox" : /Safari\\//.test(navigator.userAgent) ? "Safari" : "Other";
+
+// Browser-side detection is heuristic: most server-side AI crawlers do not execute this tracker.
+const classifyVisitor = () => {
+  const ua = navigator.userAgent || "";
+  const aiCrawler = /GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|anthropic-ai|PerplexityBot|Google-Extended|Bytespider|CCBot|Applebot-Extended|Amazonbot|YouBot|cohere-ai/i.exec(ua);
+  if (aiCrawler) return { visitor_type: "ai_bot", bot_reason: "Known AI crawler signature: " + aiCrawler[0] };
+  const otherCrawler = /bot|crawler|spider|slurp|headlesschrome|phantomjs|selenium|puppeteer|playwright/i.exec(ua);
+  if (navigator.webdriver || otherCrawler) {
+    return { visitor_type: "other_bot", bot_reason: navigator.webdriver ? "Browser automation signal (navigator.webdriver)" : "Known crawler or automation signature: " + otherCrawler[0] };
+  }
+  return { visitor_type: "likely_human", bot_reason: null };
+};
 
 export default function VisitorTracker() {
   const location = useLocation();
@@ -35,7 +47,8 @@ export default function VisitorTracker() {
         const payload = {
           id: sessionId, visitor_id: session.user.id, last_seen_at: now,
           page_url: location.pathname + location.search, page_title: document.title,
-          referrer: document.referrer || null, device_type: deviceType(), browser_name: browserName()
+          referrer: document.referrer || null, device_type: deviceType(), browser_name: browserName(),
+          ...classifyVisitor(), classified_at: now
         };
         const { error } = await tracker.from("visitor_sessions").upsert(payload, { onConflict: "id" });
         if (error) throw error;
