@@ -78,7 +78,7 @@ export default function RecruiterPortal() {
 
   return <main className="recruiter-page">
     <section className="recruiter-card">
-      <Link to="/" className="recruiter-brand"><span>R</span> RDDS <b>ENTERPRISES</b></Link>
+      <Link to="/" className="recruiter-brand"><span>R</span> RDDS <b>DIGITAL SOLUTION</b></Link>
       <span className="recruiter-kicker">RECRUITER ACCESS · RDDS DIGITAL SOLUTION</span>
       {user ? <>
         <div className="recruiter-success-mark">✓</div>
