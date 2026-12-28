@@ -642,3 +642,23 @@ iframe[title*="chat"],
 iframe[title*="Chat"] {
   z-index: 2147483000 !important;
 }
+
+
+/* RDDS Digital Solution — black theme with white typography; preserve all original images */
+:root{color-scheme:dark}
+html,body,.site-shell{background:#050505!important;color:#fff!important}
+body{background-color:#050505!important}
+body :where(h1,h2,h3,h4,h5,h6,p,a,span,small,strong,b,em,label,li,dt,dd,blockquote,figcaption){color:#f5f5f5}
+.topbar{background:#050505!important;border-bottom:1px solid #292929!important}
+.topbar nav a,.brand,.brand b,footer,footer small,footer a{color:#fff!important}
+.hero,.hero-v2,.hero-v2-copy,.hero-v2-services,.founder,.founder-v2,.work,.work-v2,.home-cta,.contact,.page-intro,.section,.article-page{background:#080808!important;color:#fff!important}
+.hero-v2{background:#050505!important}
+.service-card,.service-detail-card,.principle-grid article,.work-grid article,.work-grid>a,.blog-card,.blog-empty,.contact form,.free-demo-offer,.free-demo-price,.pricing-card,.company-profile-preview{background:#111!important;color:#fff!important;border-color:#444!important;box-shadow:none!important}
+.nav-cta,.mobile-cta,.btn.primary,.hero-v2 .btn.primary,.contact button,.free-demo-price .btn{background:#fff!important;color:#050505!important;border:1px solid #fff!important;box-shadow:none!important}
+.btn.primary :where(span,strong),.nav-cta :where(span,strong),.mobile-cta :where(span,strong),.contact button :where(span,strong){color:#050505!important}
+.btn.secondary,.hero-v2 .btn.secondary{background:#111!important;color:#fff!important;border:1px solid #aaa!important}
+.contact input,.contact select,.contact textarea,.language-switcher select{background:#090909!important;color:#fff!important;border-color:#666!important}
+.contact input::placeholder,.contact textarea::placeholder{color:#aaa!important}
+footer{background:#050505!important;border-top:1px solid #333!important}
+/* No image filters, overlays, replacements, or crop changes. */
+img,picture,svg image{filter:none}
