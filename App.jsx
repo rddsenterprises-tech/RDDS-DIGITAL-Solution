@@ -254,7 +254,7 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   return <header className="topbar">
-    <Link className="brand" to="/" onClick={closeMenu}><span className="brand-mark">R</span><span>RDDS <b>ENTERPRISES</b></span></Link>
+    <Link className="brand" to="/" onClick={closeMenu}><span className="brand-mark">R</span><span>RDDS <b>DIGITAL SOLUTION</b></span></Link>
     <nav className={menuOpen ? "mobile-open" : ""}>
       <NavLink to="/" end onClick={closeMenu}>Home</NavLink><NavLink to="/about" onClick={closeMenu}>About</NavLink><NavLink to="/services" onClick={closeMenu}>Services</NavLink><NavLink to="/pricing" onClick={closeMenu}>Pricing</NavLink><NavLink to="/projects" onClick={closeMenu}>Projects</NavLink><NavLink to="/blog" onClick={closeMenu}>Blog</NavLink><NavLink className="nav-cta" to="/contact" onClick={closeMenu}>Contact us</NavLink><LanguageSelector />
     </nav>
@@ -264,7 +264,7 @@ function Header() {
 
 function Footer() {
   return <footer>
-    <Link className="brand" to="/"><span className="brand-mark">R</span><span>RDDS <b>ENTERPRISES</b></span></Link>
+    <Link className="brand" to="/"><span className="brand-mark">R</span><span>RDDS <b>DIGITAL SOLUTION</b></span></Link>
     <small>© {new Date().getFullYear()} RDDS Digital Solution. All rights reserved.</small>
     <div><a href="https://www.facebook.com/RDds1995/" target="_blank" rel="noreferrer">Facebook</a><a href="https://www.instagram.com/rdds.enterprises" target="_blank" rel="noreferrer">Instagram</a><a href="https://wa.me/923042178799" target="_blank" rel="noreferrer">WhatsApp</a></div>
   </footer>;
