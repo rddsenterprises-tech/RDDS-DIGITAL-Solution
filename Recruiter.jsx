@@ -74,16 +74,16 @@ export default function RecruiterPortal() {
   };
 
   if (checking) return <main className="recruiter-page"><div className="recruiter-card">Loading recruiter portal…</div></main>;
-  if (!supabaseConfigured) return <main className="recruiter-page"><div className="recruiter-card"><span className="recruiter-kicker">RDDS ENTERPRISES</span><h1>Portal setup required</h1><p>Recruiter registration is temporarily unavailable. Please contact us directly.</p><Link to="/" className="recruiter-back">← Back to website</Link></div></main>;
+  if (!supabaseConfigured) return <main className="recruiter-page"><div className="recruiter-card"><span className="recruiter-kicker">RDDS DIGITAL SOLUTION</span><h1>Portal setup required</h1><p>Recruiter registration is temporarily unavailable. Please contact us directly.</p><Link to="/" className="recruiter-back">← Back to website</Link></div></main>;
 
   return <main className="recruiter-page">
     <section className="recruiter-card">
       <Link to="/" className="recruiter-brand"><span>R</span> RDDS <b>ENTERPRISES</b></Link>
-      <span className="recruiter-kicker">RECRUITER ACCESS · RDDS ENTERPRISES</span>
+      <span className="recruiter-kicker">RECRUITER ACCESS · RDDS DIGITAL SOLUTION</span>
       {user ? <>
         <div className="recruiter-success-mark">✓</div>
         <h1>Welcome{profile?.full_name ? ", " + profile.full_name.split(" ")[0] : " back"}.</h1>
-        <p>Your recruiter account is active. Thank you for your interest in RDDS Enterprises.</p>
+        <p>Your recruiter account is active. Thank you for your interest in RDDS Digital Solution.</p>
         <div className="recruiter-profile">
           <div><small>ACCOUNT EMAIL</small><strong>{user.email}</strong></div>
           <div><small>APPLICATION STATUS</small><strong className="pending-status">{profile?.interest_status || "Pending review"}</strong></div>
